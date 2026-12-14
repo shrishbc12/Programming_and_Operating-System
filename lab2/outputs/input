@@ -1,0 +1,8 @@
+┌──(kali㉿kali)-[~] //compiling the code
+└─$ gcc input.c -o input
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ ./input        // executing the code
+Enter your name: shrish
+Hello, shrish! Welcome to OS Class.
+                                      
