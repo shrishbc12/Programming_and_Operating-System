@@ -1,0 +1,12 @@
+┌──(kali㉿kali)-[~]//compiling the code
+└─$ gcc exit.c -o exit      
+                                                                                                                                                                    
+┌──(kali㉿kali)-[~]//for positive
+└─$ ./exit   
+Enter a number (positive for success,negative for fail): 2
+Success
+                                                                                                                                                                    
+┌──(kali㉿kali)-[~]//for negative
+└─$ ./exit
+Enter a number (positive for success,negative for fail): -10
+Failure
