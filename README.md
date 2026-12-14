@@ -3,8 +3,11 @@
 C programs and lab work for the **Programming and Operating System** module. The labs start with basic process concepts (PIDs, exit codes, user input), move on to how a program is laid out in memory (text, data, BSS, stack, heap), then cover functions and creating processes with `fork()`.
 
 **Author:** Shrish Budhathoki
+
 **Institution:** Softwarica College of IT & E-Commerce
+
 **Programme:** BSc (Hons) Ethical Hacking and Cybersecurity
+
 **Environment:** Kali Linux, `gcc`, `gdb`
 
 ---
