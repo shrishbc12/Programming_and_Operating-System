@@ -1,0 +1,217 @@
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ gcc proc_info.c -o proc_info
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ ./proc_info                 
+=== Process Information ===
+My Process ID (PID): 388462
+Parent Process ID: 383078
+Current Time: Mon Dec 14 11:52:21 2026
+Executable Path: /proc/self/exe
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ ls -l /usr/include/stdio.h  
+-rw-r--r-- 1 root root 34258 Nov 28 08:59 /usr/include/stdio.h
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ ls -l /usr/include/unistd.h
+-rw-r--r-- 1 root root 45053 Nov 28 08:59 /usr/include/unistd.h
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ grep "printf" /usr/include/stdio.h | head -2
+/* Maximum length of printf output for a NaN.  */
+extern int fprintf (FILE *__restrict __stream,
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ grep "getpid" /usr/include/unistd.h | head -2                                                                                                                                                            
+extern __pid_t getpid (void) __THROW;
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ find /lib /usr/lib -name 'libc.so*' 2>/dev/null
+/usr/lib/x86_64-linux-gnu/libc.so.6
+/usr/lib/x86_64-linux-gnu/libc.so
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ gcc -static proc_info.c -o proc_info_static
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ ls -lh proc_info_static                                                                                                                                                                                  
+-rwxrwxr-x 1 kali kali 893K Dec 14 11:57 proc_info_static
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ gcc -static proc_info.c -o proc_info_dynamic
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ ls -lh proc_info_dynamic
+-rwxrwxr-x 1 kali kali 893K Dec 14 11:58 proc_info_dynamic
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ readelf -h proc_info_dynamic
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 03 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - GNU
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x4017e0
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          912632 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         11
+  Size of section headers:           64 (bytes)
+  Number of section headers:         28
+  Section header string table index: 27
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ readelf -l proc_info_dynamic
+
+Elf file type is EXEC (Executable file)
+Entry point 0x4017e0
+There are 11 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset             VirtAddr           PhysAddr
+                 FileSiz            MemSiz              Flags  Align
+  LOAD           0x0000000000000000 0x0000000000400000 0x0000000000400000
+                 0x00000000000004f8 0x00000000000004f8  R      0x1000
+  LOAD           0x0000000000001000 0x0000000000401000 0x0000000000401000
+                 0x0000000000097cc9 0x0000000000097cc9  R E    0x1000
+  LOAD           0x0000000000099000 0x0000000000499000 0x0000000000499000
+                 0x0000000000028e00 0x0000000000028e00  R      0x1000
+  LOAD           0x00000000000c2128 0x00000000004c2128 0x00000000004c2128
+                 0x0000000000005918 0x000000000000b300  RW     0x1000
+  NOTE           0x00000000000002a8 0x00000000004002a8 0x00000000004002a8
+                 0x0000000000000024 0x0000000000000024  R      0x4
+  NOTE           0x00000000000c1dc0 0x00000000004c1dc0 0x00000000004c1dc0
+                 0x0000000000000020 0x0000000000000020  R      0x8
+  NOTE           0x00000000000c1de0 0x00000000004c1de0 0x00000000004c1de0
+                 0x0000000000000020 0x0000000000000020  R      0x4
+  TLS            0x00000000000c2128 0x00000000004c2128 0x00000000004c2128
+                 0x0000000000000038 0x0000000000000050  R      0x8
+  GNU_PROPERTY   0x00000000000c1dc0 0x00000000004c1dc0 0x00000000004c1dc0
+                 0x0000000000000020 0x0000000000000020  R      0x8
+  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x0000000000000000 0x0000000000000000  RW     0x10
+  GNU_RELRO      0x00000000000c2128 0x00000000004c2128 0x00000000004c2128
+                 0x0000000000003ed8 0x0000000000003ed8  R      0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .note.gnu.build-id .rela.plt 
+   01     .init .plt .text .fini 
+   02     .rodata .stapsdt.base rodata.cst32 .eh_frame .gcc_except_table .note.gnu.property .note.ABI-tag 
+   03     .tdata .init_array .fini_array .data.rel.ro .got .got.plt .data .bss 
+   04     .note.gnu.build-id 
+   05     .note.gnu.property 
+   06     .note.ABI-tag 
+   07     .tdata .tbss 
+   08     .note.gnu.property 
+   09     
+   10     .tdata .init_array .fini_array .data.rel.ro .got 
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ readelf -d proc_info_dynamic
+
+Dynamic section at offset 0x2de0 contains 26 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000000c (INIT)               0x1000
+ 0x000000000000000d (FINI)               0x124c
+ 0x0000000000000019 (INIT_ARRAY)         0x3dd0
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x3dd8
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x390
+ 0x0000000000000005 (STRTAB)             0x4f0
+ 0x0000000000000006 (SYMTAB)             0x3b8
+ 0x000000000000000a (STRSZ)              181 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0x3fe8
+ 0x0000000000000002 (PLTRELSZ)           168 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x6b0
+ 0x0000000000000007 (RELA)               0x5f0
+ 0x0000000000000008 (RELASZ)             192 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffb (FLAGS_1)            Flags: PIE
+ 0x000000006ffffffe (VERNEED)            0x5c0
+ 0x000000006fffffff (VERNEEDNUM)         1
+ 0x000000006ffffff0 (VERSYM)             0x5a6
+ 0x000000006ffffff9 (RELACOUNT)          3
+ 0x0000000000000000 (NULL)               0x0
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ readelf -l proc_info_dynamic
+
+Elf file type is DYN (Position-Independent Executable file)
+Entry point 0x10b0
+There are 14 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset             VirtAddr           PhysAddr
+                 FileSiz            MemSiz              Flags  Align
+  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040
+                 0x0000000000000310 0x0000000000000310  R      0x8
+  INTERP         0x0000000000000374 0x0000000000000374 0x0000000000000374
+                 0x000000000000001c 0x000000000000001c  R      0x1
+      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]
+  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x0000000000000758 0x0000000000000758  R      0x1000
+  LOAD           0x0000000000001000 0x0000000000001000 0x0000000000001000
+                 0x0000000000000255 0x0000000000000255  R E    0x1000
+  LOAD           0x0000000000002000 0x0000000000002000 0x0000000000002000
+                 0x00000000000001a8 0x00000000000001a8  R      0x1000
+  LOAD           0x0000000000002dd0 0x0000000000003dd0 0x0000000000003dd0
+                 0x0000000000000278 0x0000000000000280  RW     0x1000
+  DYNAMIC        0x0000000000002de0 0x0000000000003de0 0x0000000000003de0
+                 0x00000000000001e0 0x00000000000001e0  RW     0x8
+  NOTE           0x0000000000000350 0x0000000000000350 0x0000000000000350
+                 0x0000000000000024 0x0000000000000024  R      0x4
+  NOTE           0x0000000000002168 0x0000000000002168 0x0000000000002168
+                 0x0000000000000020 0x0000000000000020  R      0x8
+  NOTE           0x0000000000002188 0x0000000000002188 0x0000000000002188
+                 0x0000000000000020 0x0000000000000020  R      0x4
+  GNU_PROPERTY   0x0000000000002168 0x0000000000002168 0x0000000000002168
+                 0x0000000000000020 0x0000000000000020  R      0x8
+  GNU_EH_FRAME   0x0000000000002088 0x0000000000002088 0x0000000000002088
+                 0x000000000000002c 0x000000000000002c  R      0x4
+  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x0000000000000000 0x0000000000000000  RW     0x10
+  GNU_RELRO      0x0000000000002dd0 0x0000000000003dd0 0x0000000000003dd0
+                 0x0000000000000230 0x0000000000000230  R      0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .interp 
+   02     .note.gnu.build-id .interp .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt 
+   03     .init .plt .plt.got .text .fini 
+   04     .rodata .eh_frame_hdr .eh_frame .note.gnu.property .note.ABI-tag 
+   05     .init_array .fini_array .dynamic .got .got.plt .data .bss 
+   06     .dynamic 
+   07     .note.gnu.build-id 
+   08     .note.gnu.property 
+   09     .note.ABI-tag 
+   10     .note.gnu.property 
+   11     .eh_frame_hdr 
+   12     
+   13     .init_array .fini_array .dynamic .got 
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ ldd proc_info_dynamic
+        linux-vdso.so.1 (0x00007f6b1d74f000)
+        libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007f6b1d530000)
+        /lib64/ld-linux-x86-64.so.2 (0x00007f6b1d751000)
+                                                                                                                                                                                                             
+┌──(kali㉿kali)-[~]
+└─$ ldd proc_info_static
+        not a dynamic executable
+                                     
