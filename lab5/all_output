@@ -1,1 +1,27 @@
-helllo
+┌──(kali㉿kali)-[~]
+└─$ gcc No_arg_No_return.c -o No_arg_No_return
+                                                
+┌──(kali㉿kali)-[~]
+└─$ gcc No_arg_with_return.c -o No_arg_with_return  
+                                                
+┌──(kali㉿kali)-[~]
+└─$ gcc With_arg_With_return.c -o With_arg_With_return  
+                                                
+┌──(kali㉿kali)-[~]
+└─$ gcc With_arg_No_return.c -o With_arg_No_return  
+                                                
+┌──(kali㉿kali)-[~]
+└─$ ./No_arg_No_return 
+No arguments and No return!
+                                                
+┌──(kali㉿kali)-[~]
+└─$ ./No_arg_with_return 
+Got: 42
+                                                
+┌──(kali㉿kali)-[~]
+└─$ ./With_arg_No_return 
+Sum is: 8
+                                                
+┌──(kali㉿kali)-[~]
+└─$ ./With_arg_With_return 
+Result: 8
