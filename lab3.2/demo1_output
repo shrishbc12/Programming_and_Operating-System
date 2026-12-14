@@ -1,0 +1,183 @@
+┌──(kali㉿kali)-[~]
+└─$ gcc -g demo1.c -o demo1
+                                                                                                                                                                    
+┌──(kali㉿kali)-[~]
+└─$ gdb ./demo1            
+GNU gdb (Debian 18.1-3) 18.1
+Copyright (C) 2026 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Find the GDB manual online at:                                               ┃
+┃ http://www.gnu.org/software/gdb/documentation/.                              ┃
+┃ For help, type "help".                                                       ┃
+┃ Type "apropos word" to search for commands related to "word".                ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Reading symbols from ./demo1...
+(gdb) break 23
+Breakpoint 1 at 0x1204: file demo1.c, line 23.
+(gdb) run
+Starting program: /home/kali/demo1 
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".                                                        
+Addresses:
+BSS (Global): 0x555555558034
+Stack (Local): 0x7fffffffdcf4
+Heap (Dynamic): 0x555555559010
+
+Breakpoint 1, main () at demo1.c:23
+23       printf("Ready for GDB inspection!\n");
+(gdb) info files
+Symbols from "/home/kali/demo1".
+Native process:
+        Using the running image of child process 354997.
+        While running this, GDB does not access memory from...
+Local exec file:
+        `/home/kali/demo1', file type elf64-x86-64.
+        Entry point: 0x555555555080
+        0x0000555555554350 - 0x0000555555554374 is .note.gnu.build-id
+        0x0000555555554374 - 0x0000555555554390 is .interp
+        0x0000555555554390 - 0x00005555555543b4 is .gnu.hash
+        0x00005555555543b8 - 0x00005555555544a8 is .dynsym
+        0x00005555555544a8 - 0x0000555555554548 is .dynstr
+        0x0000555555554548 - 0x000055555555455c is .gnu.version
+        0x0000555555554560 - 0x0000555555554590 is .gnu.version_r
+        0x0000555555554590 - 0x0000555555554650 is .rela.dyn
+        0x0000555555554650 - 0x00005555555546b0 is .rela.plt
+        0x0000555555555000 - 0x0000555555555017 is .init
+        0x0000555555555020 - 0x0000555555555070 is .plt
+        0x0000555555555070 - 0x0000555555555078 is .plt.got
+        0x0000555555555080 - 0x0000555555555226 is .text
+        0x0000555555555228 - 0x0000555555555231 is .fini
+        0x0000555555556000 - 0x0000555555556062 is .rodata
+        0x0000555555556064 - 0x0000555555556090 is .eh_frame_hdr
+        0x0000555555556090 - 0x000055555555613c is .eh_frame
+        0x0000555555556140 - 0x0000555555556160 is .note.gnu.property
+        0x0000555555556160 - 0x0000555555556180 is .note.ABI-tag
+        0x0000555555557dd0 - 0x0000555555557dd8 is .init_array
+        0x0000555555557dd8 - 0x0000555555557de0 is .fini_array
+        0x0000555555557de0 - 0x0000555555557fc0 is .dynamic
+        0x0000555555557fc0 - 0x0000555555557fe8 is .got
+        0x0000555555557fe8 - 0x0000555555558020 is .got.plt
+        0x0000555555558020 - 0x0000555555558030 is .data
+        0x0000555555558030 - 0x0000555555558038 is .bss
+        0x00007ffff7fc6238 - 0x00007ffff7fc625c is .note.gnu.build-id in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fc6260 - 0x00007ffff7fc6398 is .hash in /lib64/--Type <RET> for more, q to quit, c to continue without paging--c
+ld-linux-x86-64.so.2
+        0x00007ffff7fc6398 - 0x00007ffff7fc64f4 is .gnu.hash in /lib64/ld-linux-x86-64.so.2                                           
+        0x00007ffff7fc64f8 - 0x00007ffff7fc68a0 is .dynsym in /lib64/ld-linux-x86-64.so.2                                             
+        0x00007ffff7fc68a0 - 0x00007ffff7fc6b51 is .dynstr in /lib64/ld-linux-x86-64.so.2                                             
+        0x00007ffff7fc6b52 - 0x00007ffff7fc6ba0 is .gnu.version in /lib64/ld-linux-x86-64.so.2                                        
+        0x00007ffff7fc6ba0 - 0x00007ffff7fc6c8c is .gnu.version_d in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fc6c90 - 0x00007ffff7fc6ca8 is .rela.dyn in /lib64/ld-linux-x86-64.so.2                                           
+        0x00007ffff7fc6ca8 - 0x00007ffff7fc6cd0 is .relr.dyn in /lib64/ld-linux-x86-64.so.2                                           
+        0x00007ffff7fc7000 - 0x00007ffff7fef211 is .text in /lib64/ld-linux-x86-64.so.2                                               
+        0x00007ffff7ff0000 - 0x00007ffff7ff66e0 is .rodata in /lib64/ld-linux-x86-64.so.2                                             
+        0x00007ffff7ff66e0 - 0x00007ffff7ff66e1 is .stapsdt.base in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ff66e4 - 0x00007ffff7ff7268 is .eh_frame_hdr in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ff7268 - 0x00007ffff7ffaec4 is .eh_frame in /lib64/ld-linux-x86-64.so.2                                           
+        0x00007ffff7ffb5a0 - 0x00007ffff7ffce60 is .data.rel.ro in /lib64/ld-linux-x86-64.so.2                                        
+        0x00007ffff7ffce60 - 0x00007ffff7ffcfe0 is .dynamic in /lib64/ld-linux-x86-64.so.2                                            
+        0x00007ffff7ffcfe0 - 0x00007ffff7ffd000 is .got in /lib64/ld-linux-x86-64.so.2                                                
+        0x00007ffff7ffd000 - 0x00007ffff7ffd84c is .data in /lib64/ld-linux-x86-64.so.2                                               
+        0x00007ffff7ffd860 - 0x00007ffff7ffe2e0 is .bss in /lib64/ld-linux-x86-64.so.2                                                
+        0x00007ffff7fc4190 - 0x00007ffff7fc41e8 is .hash in system-supplied DSO at 0x7ffff7fc4000                                     
+        0x00007ffff7fc41e8 - 0x00007ffff7fc4254 is .gnu.hash in system-supplied DSO at 0x7ffff7fc4000                                 
+        0x00007ffff7fc4258 - 0x00007ffff7fc43f0 is .dynsym in system-supplied DSO at 0x7ffff7fc4000                                   
+        0x00007ffff7fc43f0 - 0x00007ffff7fc44d8 is .dynstr in system-supplied DSO at 0x7ffff7fc4000                                   
+        0x00007ffff7fc44d8 - 0x00007ffff7fc44fa is .gnu.version in system-supplied DSO at 0x7ffff7fc4000                              
+        0x00007ffff7fc4500 - 0x00007ffff7fc4538 is .gnu.version_d in system-supplied DSO at 0x7ffff7fc4000
+        0x00007ffff7fc4538 - 0x00007ffff7fc4658 is .dynamic in system-supplied DSO at 0x7ffff7fc4000                                  
+        0x00007ffff7fc4660 - 0x00007ffff7fc4688 is .rodata in system-supplied DSO at 0x7ffff7fc4000                                   
+        0x00007ffff7fc4688 - 0x00007ffff7fc46ec is .note in system-supplied DSO at 0x7ffff7fc4000                                     
+        0x00007ffff7fc46ec - 0x00007ffff7fc4750 is .eh_frame_hdr in system-supplied DSO at 0x7ffff7fc4000
+        0x00007ffff7fc4750 - 0x00007ffff7fc4908 is .eh_frame in system-supplied DSO at 0x7ffff7fc4000                                 
+        0x00007ffff7fc4920 - 0x00007ffff7fc56ee is .text in system-supplied DSO at 0x7ffff7fc4000                                     
+        0x00007ffff7fc56ee - 0x00007ffff7fc57a4 is .altinstructions in system-supplied DSO at 0x7ffff7fc4000
+        0x00007ffff7fc57a4 - 0x00007ffff7fc57d8 is .altinstr_replacement in system-supplied DSO at 0x7ffff7fc4000
+        0x00007ffff7daa388 - 0x00007ffff7daa3ac is .note.gnu.build-id in /usr/lib/x86_64-linux-gnu/libc.so.6
+        0x00007ffff7daa3b0 - 0x00007ffff7dae570 is .hash in /usr/lib/x86_64-linux-gnu/libc.so.6                                       
+        0x00007ffff7dae570 - 0x00007ffff7db36c4 is .gnu.hash in /usr/lib/x86_64-linux-gnu/libc.so.6                                   
+        0x00007ffff7db36c8 - 0x00007ffff7dc61c0 is .dynsym in /usr/lib/x86_64-linux-gnu/libc.so.6                                     
+        0x00007ffff7dc61c0 - 0x00007ffff7dceb88 is .dynstr in /usr/lib/x86_64-linux-gnu/libc.so.6                                     
+        0x00007ffff7dceb88 - 0x00007ffff7dd0472 is .gnu.version in /usr/lib/x86_64-linux-gnu/libc.so.6                                
+        0x00007ffff7dd0478 - 0x00007ffff7dd0ac8 is .gnu.version_d in /usr/lib/x86_64-linux-gnu/libc.so.6
+        0x00007ffff7dd0ac8 - 0x00007ffff7dd0b18 is .gnu.version_r in /usr/lib/x86_64-linux-gnu/libc.so.6
+        0x00007ffff7dd0b18 - 0x00007ffff7dd1340 is .rela.dyn in /usr/lib/x86_64-linux-gnu/libc.so.6                                   
+        0x00007ffff7dd1340 - 0x00007ffff7dd18e0 is .rela.plt in /usr/lib/x86_64-linux-gnu/libc.so.6                                   
+        0x00007ffff7dd18e0 - 0x00007ffff7dd19f8 is .relr.dyn in /usr/lib/x86_64-linux-gnu/libc.so.6                                   
+        0x00007ffff7dd2000 - 0x00007ffff7dd23d0 is .plt in /usr/lib/x86_64-linux-gnu/libc.so.6                                        
+        0x00007ffff7dd23d0 - 0x00007ffff7dd23e0 is .plt.got in /usr/lib/x86_64-linux-gnu/libc.so.6                                    
+        0x00007ffff7dd2400 - 0x00007ffff7f3966d is .text in /usr/lib/x86_64-linux-gnu/libc.so.6                                       
+        0x00007ffff7f3a000 - 0x00007ffff7f60060 is .rodata in /usr/lib/x86_64-linux-gnu/libc.so.6                                     
+        0x00007ffff7f60060 - 0x00007ffff7f60061 is .stapsdt.base in /usr/lib/x86_64-linux-gnu/libc.so.6
+        0x00007ffff7f60080 - 0x00007ffff7f600e0 is rodata.cst32 in /usr/lib/x86_64-linux-gnu/libc.so.6                                
+        0x00007ffff7f600e0 - 0x00007ffff7f600fc is .interp in /usr/lib/x86_64-linux-gnu/libc.so.6                                     
+        0x00007ffff7f600fc - 0x00007ffff7f67b80 is .eh_frame_hdr in /usr/lib/x86_64-linux-gnu/libc.so.6
+        0x00007ffff7f67b80 - 0x00007ffff7f8c6a8 is .eh_frame in /usr/lib/x86_64-linux-gnu/libc.so.6                                   
+        0x00007ffff7f8c6a8 - 0x00007ffff7f8cca8 is .gcc_except_table in /usr/lib/x86_64-linux-gnu/libc.so.6
+        0x00007ffff7f8cca8 - 0x00007ffff7f8ccc8 is .note.gnu.property in /usr/lib/x86_64-linux-gnu/libc.so.6
+        0x00007ffff7f8ccc8 - 0x00007ffff7f8cce8 is .note.ABI-tag in /usr/lib/x86_64-linux-gnu/libc.so.6
+        0x00007ffff7f8db98 - 0x00007ffff7f8dbc8 is .tdata in /usr/lib/x86_64-linux-gnu/libc.so.6                                      
+        0x00007ffff7f8dbc8 - 0x00007ffff7f8dc18 is .tbss in /usr/lib/x86_64-linux-gnu/libc.so.6                                       
+        0x00007ffff7f8dbc8 - 0x00007ffff7f8dbe0 is .init_array in /usr/lib/x86_64-linux-gnu/libc.so.6                                 
+        0x00007ffff7f8dbe0 - 0x00007ffff7f90940 is .data.rel.ro in /usr/lib/x86_64-linux-gnu/libc.so.6                                
+        0x00007ffff7f90940 - 0x00007ffff7f90b80 is .dynamic in /usr/lib/x86_64-linux-gnu/libc.so.6                                    
+        0x00007ffff7f90b80 - 0x00007ffff7f90ff8 is .got in /usr/lib/x86_64-linux-gnu/libc.so.6                                        
+        0x00007ffff7f91000 - 0x00007ffff7f92688 is .data in /usr/lib/x86_64-linux-gnu/libc.so.6                                       
+        0x00007ffff7f926a0 - 0x00007ffff7f9fd90 is .bss in /usr/lib/x86_64-linux-gnu/libc.so.6                                        
+(gdb)  print &bss_global_var
+$1 = (int *) 0x555555558034 <bss_global_var>
+(gdb) info proc mappings
+process 354997
+Mapped address spaces:
+
+Start Addr         End Addr           Size               Offset             Perms File 
+0x0000555555554000 0x0000555555555000 0x1000             0x0                r--p  /home/kali/demo1 
+0x0000555555555000 0x0000555555556000 0x1000             0x1000             r-xp  /home/kali/demo1 
+0x0000555555556000 0x0000555555557000 0x1000             0x2000             r--p  /home/kali/demo1 
+0x0000555555557000 0x0000555555558000 0x1000             0x2000             r--p  /home/kali/demo1 
+0x0000555555558000 0x0000555555559000 0x1000             0x3000             rw-p  /home/kali/demo1 
+0x0000555555559000 0x000055555557a000 0x21000            0x0                rw-p  [heap] 
+0x00007ffff7da7000 0x00007ffff7daa000 0x3000             0x0                rw-p   
+0x00007ffff7daa000 0x00007ffff7dd2000 0x28000            0x0                r--p  /usr/lib/x86_64-linux-gnu/libc.so.6 
+0x00007ffff7dd2000 0x00007ffff7f3a000 0x168000           0x28000            r-xp  /usr/lib/x86_64-linux-gnu/libc.so.6 
+0x00007ffff7f3a000 0x00007ffff7f8d000 0x53000            0x190000           r--p  /usr/lib/x86_64-linux-gnu/libc.so.6 
+0x00007ffff7f8d000 0x00007ffff7f91000 0x4000             0x1e3000           r--p  /usr/lib/x86_64-linux-gnu/libc.so.6 
+0x00007ffff7f91000 0x00007ffff7f93000 0x2000             0x1e7000           rw-p  /usr/lib/x86_64-linux-gnu/libc.so.6 
+0x00007ffff7f93000 0x00007ffff7fa0000 0xd000             0x0                rw-p   
+0x00007ffff7fbc000 0x00007ffff7fbe000 0x2000             0x0                rw-p   
+0x00007ffff7fbe000 0x00007ffff7fc2000 0x4000             0x0                r--p  [vvar] 
+0x00007ffff7fc2000 0x00007ffff7fc4000 0x2000             0x0                r--p  [vvar_vclock] 
+0x00007ffff7fc4000 0x00007ffff7fc6000 0x2000             0x0       --Type <RET> for more, q to quit, c to continue without paging--c r-xp  [vdso] 
+0x00007ffff7fc6000 0x00007ffff7fc7000 0x1000             0x0                r--p  /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 
+0x00007ffff7fc7000 0x00007ffff7ff0000 0x29000            0x1000             r-xp  /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 
+0x00007ffff7ff0000 0x00007ffff7ffb000 0xb000             0x2a000            r--p  /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 
+0x00007ffff7ffb000 0x00007ffff7ffd000 0x2000             0x35000            r--p  /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 
+0x00007ffff7ffd000 0x00007ffff7ffe000 0x1000             0x37000            rw-p  /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 
+0x00007ffff7ffe000 0x00007ffff7fff000 0x1000             0x0                rw-p   
+0x00007ffffffde000 0x00007ffffffff000 0x21000            0x0                rw-p  [stack] 
+(gdb)  print stack_local_var
+$2 = 42
+(gdb) print &stack_local_var
+$3 = (int *) 0x7fffffffdcf4
+(gdb) x/4wx $sp
+0x7fffffffdcf0: 0x00000000      0x0000002a      0x55559010      0x00005555
+(gdb) print heap_ptr
+$4 = (int *) 0x555555559010
+(gdb) x/1wd heap_ptr
+0x555555559010: 99
+(gdb) continue
+Continuing.
+Ready for GDB inspection!
+[Inferior 1 (process 354997) exited normally]
+(gdb) quit
+               
