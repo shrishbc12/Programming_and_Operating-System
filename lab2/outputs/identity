@@ -1,0 +1,17 @@
+//In first Terminal
+┌──(kali㉿kali)-[~]
+└─$ gcc identity.c -o identity   //compiling
+                                                                                                                                                                    
+┌──(kali㉿kali)-[~]
+└─$ ./identity                  //running the code
+My PID is: 383060
+My Parent PID is: 45245
+Sleeping for 20 seconds...
+
+//While running the code in next terminal
+┌──(kali㉿kali)-[~]
+└─$ ps -p 383060 -o pid,ppid,cmd  //checking the pid, ppid, cmd
+
+    PID    PPID CMD
+ 383060   45245 ./identity
+                              
