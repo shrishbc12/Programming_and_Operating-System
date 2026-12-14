@@ -1,0 +1,11 @@
+┌──(kali㉿kali)-[~] //compiling
+└─$ gcc alive.c -o alive
+                                                                                                                                                                    
+┌──(kali㉿kali)-[~]//run the program
+└─$ ./alive             
+I am starting...
+I am finished.
+                                                                                                                                                                    
+┌──(kali㉿kali)-[~] //finding the alive running process
+└─$ ps aux | grep alive 
+kali      375928  0.0  0.0   6568  4244 pts/0    S+   11:32   0:00 grep --color=auto alive
