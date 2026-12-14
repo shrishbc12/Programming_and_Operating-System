@@ -1,4 +1,4 @@
-# Programming_and_Operating-System# Programming and Operating System
+# Programming_and_Operating-System
 
 C programs and lab work for the **Programming and Operating System** module. The labs start with basic process concepts (PIDs, exit codes, user input), move on to how a program is laid out in memory (text, data, BSS, stack, heap), then cover functions and creating processes with `fork()`.
 
