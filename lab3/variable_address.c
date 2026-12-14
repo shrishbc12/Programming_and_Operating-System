@@ -1,4 +1,4 @@
-include <stdio.h>
+#include <stdio.h>
 #include <stdlib.h>
 int global_var = 150; // Data segment
 int bss_var; // BSS/Data segment
