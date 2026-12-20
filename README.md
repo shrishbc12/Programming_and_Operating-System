@@ -1,6 +1,6 @@
 # Programming_and_Operating-System
 
-C programs and lab work for the **Programming and Operating System** module. The labs start with basic process concepts (PIDs, exit codes, user input), move on to how a program is laid out in memory (text, data, BSS, stack, heap), then cover functions and creating processes with `fork()`.
+C programs and lab work for the **Programming and Operating System** module. The labs start with basic process concepts (PIDs, exit codes, user input), move on to how a program is laid out in memory (text, data, BSS, stack, heap), then cover functions, creating processes with `fork()`, and multi-threading with POSIX threads (`pthread`).
 
 **Author:** Shrish Budhathoki
 
@@ -24,9 +24,10 @@ C programs and lab work for the **Programming and Operating System** module. The
 8. [Lab 3.2: BSS, Stack and Heap](#lab-32-bss-stack-and-heap)
 9. [Lab 5: Functions](#lab-5-functions)
 10. [Lab 6: Process Creation with fork()](#lab-6-process-creation-with-fork)
-11. [Compile Everything at Once](#compile-everything-at-once)
-12. [Concepts Covered](#concepts-covered)
-13. [License](#license)
+11. [Lab 8: POSIX Threads](#lab-8-posix-threads)
+12. [Compile Everything at Once](#compile-everything-at-once)
+13. [Concepts Covered](#concepts-covered)
+14. [License](#license)
 
 ---
 
@@ -78,9 +79,24 @@ Programming_and_Operating-System/
 │   ├── With_arg_With_return.c
 │   └── all_output                     Terminal log of all four programs
 │
-└── lab6/                              Process creation
-    ├── process_approach.c
-    └── process_output                 Terminal log
+├── lab6/                              Process creation
+│   ├── process_approach.c
+│   └── process_output                 Terminal log
+│
+└── lab8/                              POSIX threads
+    ├── 1st.c                          Thread created without join
+    ├── 2st.c                          Thread with pthread_join()
+    ├── 3rd.c                          Main and child thread running concurrently
+    ├── 4th.c                          Sequential execution
+    ├── 5th.c                          Passing an argument to a thread
+    ├── 6th.c                          Parallel execution with two threads
+    └── output/                        Screenshots of the code and results
+        ├── 1st_code.png, 1st_output.png
+        ├── 2nd_code.png, 2nd_output.png
+        ├── 3rd_code.png, 3rd_output.png
+        ├── 4th_code.png, 4th_output.png
+        ├── 5th_code.png, 5th_output.png
+        └── 6th_code.png, 6th_output.png
 ```
 
 > Files named `*_output`, and everything inside `lab2/outputs/`, are saved terminal sessions (commands and results), not executable programs.
@@ -98,6 +114,7 @@ Programming_and_Operating-System/
 | **3.2** | BSS, stack and heap | `demo1` | Inspecting memory regions with GDB |
 | **5** | Functions | 4 programs | Functions with and without arguments / return values |
 | **6** | Process creation | `process_approach` | `fork()` and `wait()` with three child processes |
+| **8** | POSIX threads | `1st` to `6th` | Creating, joining and timing threads; sequential vs parallel |
 
 ---
 
@@ -122,7 +139,7 @@ git clone https://github.com/shrishbc12/Programming_and_Operating-System.git
 cd Programming_and_Operating-System
 ```
 
-The general pattern for every lab is:
+The general pattern for every lab is (Lab 8 also needs `-lpthread`, see below):
 
 ```bash
 cd labX                      # go into the lab folder
@@ -453,6 +470,79 @@ Expected output:
 
 ---
 
+## Lab 8: POSIX Threads
+
+**Goal:** Create threads with the `pthread` library, make the main thread wait for them, pass data to a thread, and compare sequential and parallel execution time.
+
+**Folder:** `lab8/`  |  **Screenshots:** `lab8/output/`
+
+| File | What it shows |
+|------|---------------|
+| `1st.c` | A thread is created but `main()` returns first, so the thread usually never prints |
+| `2st.c` | `pthread_join()` makes `main()` wait for the thread |
+| `3rd.c` | Main thread and child thread each run a 5-iteration loop at the same time |
+| `4th.c` | Sequential: the same function runs twice on one thread (two loops of 100,000,000 increments) |
+| `5th.c` | Passing an `int` to a thread through a `void *` argument |
+| `6th.c` | Parallel: the same two loops run in two threads |
+
+Compile with the pthread library:
+
+```bash
+cd lab8
+gcc 1st.c -o 1_program -lpthread
+./1_program
+```
+
+Repeat for the other files (`2st.c`, `3rd.c`, `4th.c`, `5th.c`, `6th.c`).
+
+### `1st.c`: thread created without join
+`pthread_create()` returns immediately. When `main()` reaches `return 0;` the whole process exits and kills the child thread.
+
+```
+main thread is running
+```
+
+### `2st.c`: waiting with `pthread_join()`
+`pthread_join(thread1, NULL)` blocks `main()` until the thread finishes, and releases the thread's resources.
+
+```
+main thread is running
+thread 1 is running
+```
+
+### `3rd.c`: concurrent execution
+Both threads sleep one second per iteration, so their messages are mixed together and the whole run takes about 5 seconds, not 10.
+
+### `5th.c`: passing an argument
+The address of `value` is passed as `void *` and cast back to `int *` inside the thread. The variable must stay in scope until the thread finishes.
+
+```
+Value is 10
+```
+
+### `4th.c` and `6th.c`: sequential vs parallel
+Both programs do the same work: two variables are each incremented 100,000,000 times (`value` starts at 10, `value1` at 100). Run both with `time` to compare:
+
+```bash
+gcc 4th.c -o 4th_program -lpthread
+gcc 6th.c -o 6th_program -lpthread
+time ./4th_program
+time ./6th_program
+```
+
+Both print the same final values:
+
+```
+Value is 100000010
+Value is 100000100
+```
+
+followed by `Sequential: ...` or `Parallel: ...`. In the parallel version the two `Value is` lines can appear in either order.
+
+**What to observe:** `pthread_create()` does not wait, `pthread_join()` does. The parallel version does about the same total CPU work as the sequential one, but on a multi-core machine its wall-clock (`real`) time is roughly half.
+
+---
+
 ## Compile Everything at Once
 
 From the root of the repository, this compiles every program into a `build/` folder:
@@ -460,7 +550,7 @@ From the root of the repository, this compiles every program into a `build/` fol
 ```bash
 mkdir -p build
 for f in lab*/*.c; do
-  gcc -g "$f" -o "build/$(basename "${f%.c}")"
+  gcc -g "$f" -o "build/$(basename "${f%.c}")" -lpthread
 done
 ls build
 ```
@@ -478,6 +568,8 @@ Then run any of them, for example `./build/identity`.
 - Pointers and dynamic memory (`malloc`, `free`)
 - Function types in C (with/without arguments and return values)
 - Process creation and synchronisation (`fork`, `wait`)
+- Threads with `pthread_create` and `pthread_join`, concurrency vs parallelism, and measuring speedup with `time`
+- Passing arguments to a thread with `void *`
 - Compiling with `gcc` and debugging with `gdb`
 
 ---
