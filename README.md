@@ -91,12 +91,12 @@ Programming_and_Operating-System/
     ├── 5th.c                          Passing an argument to a thread
     ├── 6th.c                          Parallel execution with two threads
     └── output/                        Screenshots of the code and results
-        ├── 1st_code.png, 1st_output.png
-        ├── 2nd_code.png, 2nd_output.png
-        ├── 3rd_code.png, 3rd_output.png
-        ├── 4th_code.png, 4th_output.png
-        ├── 5th_code.png, 5th_output.png
-        └── 6th_code.png, 6th_output.png
+        ├── 1st_output.png
+        ├── 2nd_output.png
+        ├── 3rd_output.png
+        ├── 4th_output.png
+        ├── 5th_output.png
+        └── 6th_output.png
 ```
 
 > Files named `*_output`, and everything inside `lab2/outputs/`, are saved terminal sessions (commands and results), not executable programs.
